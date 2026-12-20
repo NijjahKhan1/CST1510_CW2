@@ -8,7 +8,6 @@ import requests
 URL = "https://disease.sh/v3/covid-19/countries"
 PARAMS = {}
 RECORDS_KEY = None                # the key that holds the list of records (None if the reply is already a list)
-
 RENAME = {}
 KEEP = ["country", "continent", "cases", "deaths", "population"]     # <- your columns
 MUST_HAVE = ["cases", "continent"]    
@@ -39,6 +38,7 @@ def tidy_data(df):
     df = df.rename(columns=RENAME)
     # Extra cleaning for your own data can go here (the earthquake example in Step 5 shows two lines).
     df = df[KEEP]
+    df = df.replace("", float("nan"))
     df = df.dropna(subset=MUST_HAVE)
     return df
 
