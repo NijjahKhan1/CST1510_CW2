@@ -5,12 +5,14 @@ Run it: streamlit run main.py
 """
 
 import streamlit as st
+from pathlib import Path
 
 from app_model.db import connect_database
 from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
 from app_model.design import apply_design
+from app_model.records import load_csv
 
 st.set_page_config(page_title="COVID-19 Data App", layout="wide")
 
@@ -20,6 +22,9 @@ init_session()
 
 conn = connect_database()
 create_user_table(conn)
+
+if conn.execute("SELECT name FROM sqlite_master WHERE name='records'").fetchone() is None:
+    load_csv(conn, Path(__file__).parent / "DATA" / "raw.csv")
 
 st.title("COVID-19 Data App")
 
